@@ -1,6 +1,23 @@
 const TOKEN = "0xB5C5CbEDc1e4Ab0747d7ED536118c3276863905e";
 const el = id => document.getElementById(id);
 let cuenta;
+let ethereum; // billetera elegida
+
+// EIP-6963: cada extensión se anuncia, aunque haya varias instaladas.
+const billeteras = new Map();
+window.addEventListener("eip6963:announceProvider", e => billeteras.set(e.detail.info.name, e.detail.provider));
+window.dispatchEvent(new Event("eip6963:requestProvider"));
+
+async function conectarBase() {
+  try {
+    await ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] });
+  } catch (e) {
+    if (e.code !== 4902) throw e; // 4902: la billetera aún no tiene Base
+    await ethereum.request({ method: "wallet_addEthereumChain", params: [{
+      chainId: "0x2105", chainName: "Base", rpcUrls: ["https://mainnet.base.org"],
+      nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, blockExplorerUrls: ["https://basescan.org"] }] });
+  }
+}
 
 function premios() {
   try { return Math.floor(Number(localStorage.getItem("chubiHito") || 0) / 20); }
@@ -8,20 +25,24 @@ function premios() {
 }
 
 el("conectar").onclick = async () => {
-  if (!window.ethereum) {
+  ethereum = billeteras.get("MetaMask") || billeteras.values().next().value || window.ethereum;
+  if (!ethereum) {
     el("estado").textContent = "No encontré una billetera. Instala MetaMask o abre esta página desde su navegador.";
     return;
   }
+  el("estado").textContent = "Abre tu billetera para aprobar la conexión…";
   try {
     [cuenta] = await ethereum.request({ method: "eth_requestAccounts" });
-    await ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] });
+    await conectarBase();
     const data = "0x70a08231" + cuenta.slice(2).padStart(64, "0");
     const hex = await ethereum.request({ method: "eth_call", params: [{ to: TOKEN, data }, "latest"] });
     const saldo = Number(BigInt(hex) / 10n ** 16n) / 100;
     el("estado").textContent = `${cuenta.slice(0, 6)}…${cuenta.slice(-4)} · Saldo: ${saldo.toLocaleString("es-CL")} CHB · Premios ganados en este navegador: ${premios()} CHB`;
     el("pedir").hidden = premios() === 0;
   } catch (e) {
-    el("estado").textContent = "No se pudo conectar. Revisa tu billetera y que tenga la red Base.";
+    el("estado").textContent = e.code === -32002
+      ? "Ya hay una solicitud pendiente. Abre el ícono de tu billetera y apruébala."
+      : `No se pudo conectar (${e.code ?? "sin código"}): ${e.message}`;
   }
 };
 
