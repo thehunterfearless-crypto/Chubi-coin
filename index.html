@@ -38,6 +38,15 @@ td{border-color:var(--linea)!important}h2{border-color:var(--linea)!important}
 <header><img src="logo.png" alt="Dibujo de Chubi con la lengua afuera"></header>
 <main><h1>Chubi Coin</h1>
 <a id="ig" href="https://www.instagram.com/soychubicoin/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:.8rem;margin:1.25rem 0;padding:.8rem 1rem;border-radius:10px;background:linear-gradient(90deg,#833ab4,#c13584,#e1306c);color:#fff;text-decoration:none"><img src="logo64.png" alt="" width="44" height="44" style="border-radius:50%"><span><strong>Sigue a Chubi en Instagram</strong><br>@soychubicoin</span></a>
+<div id="quien" style="margin:1.25rem 0">
+<button id="toc" type="button" style="background:none;border:0;cursor:pointer;color:inherit;font:inherit"><img id="cara" src="logo.png" alt="" width="140" height="140" style="display:block;margin:auto;border-radius:50%"><strong style="display:inline-block;margin-top:.6rem;background:var(--tostado);color:#24252d;padding:.6rem 1.6rem;border-radius:999px">¿Quién es?</strong></button>
+<p id="resp" role="status" style="font-size:1.5rem;font-weight:bold;min-height:2.4rem;margin:.5rem 0"></p>
+</div>
+<style>.salta{animation:salta .5s ease 3}@keyframes salta{30%{transform:translateY(-16px) rotate(-8deg)}65%{transform:translateY(0) rotate(7deg)}}@media (prefers-reduced-motion:reduce){.salta{animation:none}}</style>
+<script>
+(()=>{const a=new Audio("yo-el-chubi.mp3"),c=document.getElementById("cara"),r=document.getElementById("resp");
+document.getElementById("toc").onclick=()=>{a.currentTime=0;a.play().catch(()=>{});r.textContent="¡Yo, el Chubi!";c.classList.remove("salta");void c.offsetWidth;c.classList.add("salta");};})();
+</script>
 <nav id="tabs"><a href="#inicio">Inicio</a><a href="#juego">Juego</a><a href="#nft">NFT</a><a href="#billetera">Billetera</a><a href="#consejos">Consejos</a><a href="#contacto">Contacto</a><a href="whitepaper.html">White paper</a></nav>
 <style>#tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-bottom:1.5rem}#tabs a{border:2px solid var(--tostado);border-radius:999px;padding:.3rem .9rem;text-decoration:none}#tabs a[aria-current]{background:var(--tostado);color:#24252d;font-weight:bold}.tab[hidden]{display:none}</style>
 <section class="tab" data-t="inicio">
