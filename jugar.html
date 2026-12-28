@@ -6,13 +6,28 @@
 <title>Jugar Chubi Órbita</title>
 <link rel="icon" href="logo64.png">
 <style>
-body{margin:0;background:#24252d;color:#f1ede8;font:1rem system-ui,sans-serif;text-align:center}
+body{margin:0;color:#f1ede8;font:1rem system-ui,sans-serif;text-align:center}
 a{color:#c69869}
 .zona{display:grid;grid-template-columns:minmax(0,480px);justify-content:center;gap:1rem;align-items:start;padding:0 1rem}
 iframe{width:100%;height:80vh;border:2px solid #c69869;border-radius:12px}
 .anuncio{display:grid;place-content:center;border:1px dashed #777;color:#999;font-size:.8rem;min-height:90px;margin:.5rem auto}
 .lado{height:600px;width:160px}
 @media (max-width:860px){.zona{grid-template-columns:1fr}.lado{display:none}}
+</style>
+<style id="pro">
+:root{--tostado:#b88a5a;--fondo:#f7f6f4;--texto:#1f2430;--card:#fff;--linea:#e3e0da;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fondo:#12151c;--texto:#e8e6e1;--card:#1a1f29;--linea:#2b3140}}
+body{background:var(--fondo);color:var(--texto);font:1rem/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#161b26!important;border-bottom:3px solid var(--tostado)}
+h1{font-size:2.3rem;letter-spacing:-.02em}h2{font-size:1.2rem;letter-spacing:-.01em}
+.tab,main>h2{text-align:center}
+.tab{background:var(--card);border:1px solid var(--linea);border-radius:10px;padding:.5rem 1.25rem 1.25rem}
+#tabs{border-bottom:1px solid var(--linea);padding-bottom:.8rem;gap:.2rem}
+#tabs a{border:0;border-radius:6px}
+a[style],button{border-radius:8px!important}
+code,.carta{border:1px solid var(--linea)!important;border-radius:8px!important}
+.oro{border-color:var(--tostado)!important;box-shadow:none!important}
+td{border-color:var(--linea)!important}h2{border-color:var(--linea)!important}
 </style>
 </head>
 <body>

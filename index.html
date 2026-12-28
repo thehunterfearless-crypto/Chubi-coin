@@ -18,40 +18,62 @@ code{display:block;overflow-wrap:anywhere;border:2px dashed var(--tostado);borde
 a{color:inherit;text-decoration-color:var(--tostado);text-decoration-thickness:2px}
 small{display:block;margin-top:3rem;font-size:.85rem}
 </style>
+<style id="pro">
+:root{--tostado:#b88a5a;--fondo:#f7f6f4;--texto:#1f2430;--card:#fff;--linea:#e3e0da;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fondo:#12151c;--texto:#e8e6e1;--card:#1a1f29;--linea:#2b3140}}
+body{background:var(--fondo);color:var(--texto);font:1rem/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#161b26!important;border-bottom:3px solid var(--tostado)}
+h1{font-size:2.3rem;letter-spacing:-.02em}h2{font-size:1.2rem;letter-spacing:-.01em}
+.tab,main>h2{text-align:center}
+.tab{background:var(--card);border:1px solid var(--linea);border-radius:10px;padding:.5rem 1.25rem 1.25rem}
+#tabs{border-bottom:1px solid var(--linea);padding-bottom:.8rem;gap:.2rem}
+#tabs a{border:0;border-radius:6px}
+a[style],button{border-radius:8px!important}
+code,.carta{border:1px solid var(--linea)!important;border-radius:8px!important}
+.oro{border-color:var(--tostado)!important;box-shadow:none!important}
+td{border-color:var(--linea)!important}h2{border-color:var(--linea)!important}
+</style>
 </head>
 <body>
 <header><img src="logo.png" alt="Dibujo de Chubi con la lengua afuera"></header>
-<main>
-<h1>Chubi Coin</h1>
+<main><h1>Chubi Coin</h1>
+<nav id="tabs"><a href="#inicio">Inicio</a><a href="#juego">Juego</a><a href="#nft">NFT</a><a href="#billetera">Billetera</a><a href="#consejos">Consejos</a><a href="#contacto">Contacto</a><a href="whitepaper.html">White paper</a></nav>
+<style>#tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-bottom:1.5rem}#tabs a{border:2px solid var(--tostado);border-radius:999px;padding:.3rem .9rem;text-decoration:none}#tabs a[aria-current]{background:var(--tostado);color:#24252d;font-weight:bold}.tab[hidden]{display:none}</style>
+<section class="tab" data-t="inicio">
+
 <p>Chubi fue el mejor amigo que se puede tener. Nunca falló.</p>
 <p>Chubi Coin (CHB) es un homenaje a él, para que su nombre quede en la blockchain.</p>
 
-<p><a href="jugar.html" style="display:inline-block;background:var(--tostado);color:#24252d;padding:.8rem 2rem;border-radius:999px;font-weight:bold;text-decoration:none">Jugar Chubi Órbita</a></p>
-<p><a href="chubi-orbita.apk" download>Descargar para Android (APK, 53 MB)</a></p>
 
-<h2>Juegos en construcción</h2>
-<p>Chubi Órbita ya se puede probar y sigue creciendo. Chubi: Farwest está en desarrollo. Parte del presupuesto de Chubi Coin se destinará a construirlos.</p>
 
-<h2>NFT de la familia de Chubi (próximamente)</h2>
-<style>.cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}.carta{margin:0;border:3px solid var(--tostado);border-radius:14px;padding:.6rem;font-size:.95rem}.carta img,.vacio{width:100%;aspect-ratio:1;object-fit:contain}.vacio{display:grid;place-content:center;opacity:.6}.oro{border-color:#e8b923;box-shadow:0 0 18px #e8b92388}</style>
-<div class="cartas"><figure class="carta"><img src="nft/chubi-vaquero.png" alt="Chubi vaquero" loading="lazy"><figcaption><b>Chubi vaquero</b><br>100 unidades</figcaption></figure><figure class="carta oro"><img src="logo.png" alt="Chubi Dorado" loading="lazy"><figcaption><b>Chubi Dorado</b><br>10 unidades</figcaption></figure></div>
-<p>Serán limitados y darán contenido en los juegos. Todavía no están a la venta: cantidades y diseños pueden cambiar. No son una inversión.</p>
-
-<h2>Tu billetera</h2>
-<p><button id="conectar" style="font:inherit;font-weight:bold;background:var(--tostado);color:#24252d;border:0;border-radius:999px;padding:.8rem 2rem;cursor:pointer">Conectar billetera</button></p>
-<p id="estado" role="status"></p>
-<p><button id="pedir" hidden style="font:inherit;padding:.6rem 1.4rem;cursor:pointer">Pedir mis premios</button></p>
-<code id="solicitud" hidden></code>
-<p>Ganas 1 CHB cada 20 planetas de récord, una vez por hito. Los envíos se revisan a mano y no son automáticos.</p>
 
 <h2>Contrato oficial en Base</h2>
 <code>0xB5C5CbEDc1e4Ab0747d7ED536118c3276863905e</code>
 <p><a href="https://basescan.org/token/0xB5C5CbEDc1e4Ab0747d7ED536118c3276863905e">Ver en BaseScan</a></p>
 <p>Suministro fijo: 1.000.000.000 CHB, con 18 decimales.</p>
 
-<p><a href="whitepaper.html">Leer el white paper</a></p>
 
-<h2 id="consejos">Consejos de Chubi 🐾</h2>
+
+</section>
+<section class="tab" data-t="juego"><p><a href="jugar.html" style="display:inline-block;background:var(--tostado);color:#24252d;padding:.8rem 2rem;border-radius:999px;font-weight:bold;text-decoration:none">Jugar Chubi Órbita</a></p><p><a href="chubi-orbita.apk" download>Descargar para Android (APK, 53 MB)</a></p><h2>Juegos en construcción</h2>
+<p>Chubi Órbita ya se puede probar y sigue creciendo. Chubi: Farwest está en desarrollo. Parte del presupuesto de Chubi Coin se destinará a construirlos.</p>
+
+</section>
+<section class="tab" data-t="nft"><h2>NFT de la familia de Chubi (próximamente)</h2>
+<style>.cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}.carta{margin:0;border:3px solid var(--tostado);border-radius:14px;padding:.6rem;font-size:.95rem}.carta img,.vacio{width:100%;aspect-ratio:1;object-fit:contain}.vacio{display:grid;place-content:center;opacity:.6}.oro{border-color:#e8b923;box-shadow:0 0 18px #e8b92388}</style>
+<div class="cartas"><figure class="carta"><img src="nft/chubi-vaquero.png" alt="Chubi vaquero" loading="lazy"><figcaption><b>Chubi vaquero</b><br>100 unidades</figcaption></figure><figure class="carta oro"><img src="logo.png" alt="Chubi Dorado" loading="lazy"><figcaption><b>Chubi Dorado</b><br>10 unidades</figcaption></figure></div>
+<p>Serán limitados y darán contenido en los juegos. Todavía no están a la venta: cantidades y diseños pueden cambiar. No son una inversión.</p>
+
+</section>
+<section class="tab" data-t="billetera"><h2>Tu billetera</h2>
+<p><button id="conectar" style="font:inherit;font-weight:bold;background:var(--tostado);color:#24252d;border:0;border-radius:999px;padding:.8rem 2rem;cursor:pointer">Conectar billetera</button></p>
+<p id="estado" role="status"></p>
+<p><button id="pedir" hidden style="font:inherit;padding:.6rem 1.4rem;cursor:pointer">Pedir mis premios</button></p>
+<code id="solicitud" hidden></code>
+<p>Ganas 1 CHB cada 20 planetas de récord, una vez por hito. Los envíos se revisan a mano y no son automáticos.</p>
+
+</section>
+<section class="tab" data-t="consejos"><h2>Consejos de Chubi 🐾</h2>
 <p><strong>Verano: hace calor, cuídame las patitas.</strong></p>
 <ul style="text-align:left">
 <li>Paséame temprano o al atardecer, y por la sombra.</li>
@@ -61,14 +83,24 @@ small{display:block;margin-top:3rem;font-size:.85rem}
 <li>Si jadeo muchísimo, me tambaleo o vomito, refréscame con agua no helada y vamos de inmediato al veterinario.</li>
 </ul>
 
+</section>
+<section class="tab" data-t="contacto"><h2>Creador</h2>
+<p><strong>Felipe Quintana</strong>, desarrollador de videojuegos en Godot, basado en Chile. Creador de Chubi Coin y Chubi Órbita.</p>
 <h2>Sígueme</h2>
 <p><a href="https://www.instagram.com/soychubicoin/">Instagram @soychubicoin</a></p>
 
 <h2>Contacto</h2>
 <p><a href="mailto:felohunter009@gmail.com">felohunter009@gmail.com</a></p>
 
-<small>CHB es un token conmemorativo. No es una inversión y no promete ningún valor ni ganancia.</small>
+
+</section>
+<small>Creado por Felipe Quintana. CHB es un token conmemorativo. No es una inversión y no promete ningún valor ni ganancia.</small>
 </main>
 <script src="chubi.js?v=2"></script>
+<script>
+function tab(){const t=[...document.querySelectorAll('.tab')];const id=t.some(s=>s.dataset.t===location.hash.slice(1))?location.hash.slice(1):'inicio';
+t.forEach(s=>s.hidden=s.dataset.t!==id);document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));}
+addEventListener('hashchange',tab);tab();
+</script>
 </body>
 </html>
