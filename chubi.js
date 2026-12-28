@@ -55,7 +55,7 @@ el("pedir").onclick = async () => {
     const texto = `${mensaje}\nFirma: ${firma}`;
     el("solicitud").textContent = texto;
     el("solicitud").hidden = false;
-    location.href = "mailto:felohunter009@gmail.com?subject=Premio%20CHB&body=" + encodeURIComponent(texto);
+    location.href = "mailto:felipe@chubicoin.xyz?subject=Premio%20CHB&body=" + encodeURIComponent(texto);
   } catch (e) {
     el("estado").textContent = "Solicitud cancelada.";
   }
