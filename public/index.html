@@ -1,9 +1,16 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script id="auto-lang">
+(()=>{let p;try{p=localStorage.getItem("lang")}catch(e){}
+const es=document.documentElement.lang==="es",quiere=p||((navigator.languages||[navigator.language])[0].toLowerCase().startsWith("es")?"es":"en");
+if((quiere==="es")!==es)location.replace((es?"en/":"../")+location.hash);
+addEventListener("click",e=>{if(e.target.closest(".lang"))try{localStorage.setItem("lang",es?"en":"es")}catch(x){}});})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chubi Coin (CHB)</title>
+<title>Chubi Coin (CHB): el token en memoria de Chubi</title>
 <link rel="icon" href="logo64.png">
 <style>
 :root{--tostado:#c69869;--carbon:#454653;--fondo:#fff;--texto:#454653;color-scheme:light dark}
@@ -18,23 +25,27 @@ code{display:block;overflow-wrap:anywhere;border:2px dashed var(--tostado);borde
 a{color:inherit;text-decoration-color:var(--tostado);text-decoration-thickness:2px}
 small{display:block;margin-top:3rem;font-size:.85rem}
 </style>
+<meta name="description" content="Chubi Coin (CHB), token conmemorativo en Base, juego Chubi Órbita y consejos para cuidar perros.">
+<link rel="canonical" href="https://chubicoin.xyz/">
+<link rel="alternate" hreflang="es" href="https://chubicoin.xyz/"><link rel="alternate" hreflang="en" href="https://chubicoin.xyz/en/"><link rel="alternate" hreflang="x-default" href="https://chubicoin.xyz/">
+<meta property="og:title" content="Chubi Coin (CHB): el token en memoria de Chubi"><meta property="og:description" content="Chubi Coin (CHB), token conmemorativo en Base, juego Chubi Órbita y consejos para cuidar perros."><meta property="og:image" content="https://chubicoin.xyz/logo.png"><meta property="og:url" content="https://chubicoin.xyz/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Chubi Coin", "url": "https://chubicoin.xyz/", "logo": "https://chubicoin.xyz/logo.png", "email": "felipe@chubicoin.xyz", "founder": {"@type": "Person", "name": "Felipe Quintana"}, "sameAs": ["https://www.instagram.com/soychubicoin/"]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&display=swap">
 <style id="pro">
-:root{--tostado:#b88a5a;--fondo:#f7f6f4;--texto:#1f2430;--card:#fff;--linea:#e3e0da;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--fondo:#12151c;--texto:#e8e6e1;--card:#1a1f29;--linea:#2b3140}}
-body{background:var(--fondo);color:var(--texto);font:1rem/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:#161b26!important;border-bottom:3px solid var(--tostado)}
-h1{font-size:2.3rem;letter-spacing:-.02em}h2{font-size:1.2rem;letter-spacing:-.01em}
-.tab,main>h2{text-align:center}
-.tab{background:var(--card);border:1px solid var(--linea);border-radius:10px;padding:.5rem 1.25rem 1.25rem}
-#tabs{border-bottom:1px solid var(--linea);padding-bottom:.8rem;gap:.2rem}
-#tabs a{border:0;border-radius:6px}
-a[style],button{border-radius:8px!important}
-code,.carta{border:1px solid var(--linea)!important;border-radius:8px!important}
-.oro{border-color:var(--tostado)!important;box-shadow:none!important}
-td{border-color:var(--linea)!important}h2{border-color:var(--linea)!important}
+:root{--tostado:#c3a165;--fondo:#faf7f1;--texto:#1d2a27;--card:#fffdf9;--linea:#e8e0d0;--noche:#10231f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fondo:#0c1513;--texto:#ece7da;--card:#13201d;--linea:#26382f}}
+body{margin:0;background:var(--fondo);color:var(--texto);font:1rem/1.7 Inter,system-ui,sans-serif}
+header{background:radial-gradient(circle at 50% 0,#1f463c,var(--noche))!important;border-bottom:1px solid var(--tostado)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif}h1{font-size:2.6rem}h2{font-size:1.35rem;border-color:var(--linea)!important}
+.lang{position:absolute;top:.8rem;right:1rem;color:#f3ead7;border:1px solid var(--tostado);border-radius:99px;padding:.2rem .8rem;text-decoration:none;font-size:.85rem}
+.tab{background:var(--card);border:1px solid var(--linea);border-radius:14px;padding:.8rem 1.4rem 1.4rem;box-shadow:0 10px 30px #0000000f;text-align:center}
+#tabs{gap:.2rem;border-bottom:1px solid var(--linea);padding-bottom:.8rem}#tabs a{border:0;border-radius:99px}
+#ig{background:var(--noche)!important;border:1px solid var(--tostado);color:#f3ead7!important}
+code,.carta{border:1px solid var(--linea)!important}.oro{border-color:var(--tostado)!important;box-shadow:none!important}td{border-color:var(--linea)!important}
 </style>
 </head>
 <body>
+<a class="lang" href="en/">English</a>
 <header><img src="logo.png" alt="Dibujo de Chubi con la lengua afuera"></header>
 <main><h1>Chubi Coin</h1>
 <a id="ig" href="https://www.instagram.com/soychubicoin/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:.8rem;margin:1.25rem 0;padding:.8rem 1rem;border-radius:10px;background:linear-gradient(90deg,#833ab4,#c13584,#e1306c);color:#fff;text-decoration:none"><img src="logo64.png" alt="" width="44" height="44" style="border-radius:50%"><span><strong>Sigue a Chubi en Instagram</strong><br>@soychubicoin</span></a>
@@ -106,7 +117,7 @@ document.getElementById("toc").onclick=()=>{a.currentTime=0;a.play().catch(()=>{
 </section>
 <small>Creado por Felipe Quintana. CHB es un token conmemorativo. No es una inversión y no promete ningún valor ni ganancia.</small>
 </main>
-<script src="chubi.js?v=3"></script>
+<script src="chubi.js?v=4"></script>
 <script>
 function tab(){const t=[...document.querySelectorAll('.tab')];const id=t.some(s=>s.dataset.t===location.hash.slice(1))?location.hash.slice(1):'inicio';
 t.forEach(s=>s.hidden=s.dataset.t!==id);document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));}

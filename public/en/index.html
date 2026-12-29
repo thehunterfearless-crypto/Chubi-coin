@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="auto-lang">
+(()=>{let p;try{p=localStorage.getItem("lang")}catch(e){}
+const es=document.documentElement.lang==="es",quiere=p||((navigator.languages||[navigator.language])[0].toLowerCase().startsWith("es")?"es":"en");
+if((quiere==="es")!==es)location.replace((es?"en/":"../")+location.hash);
+addEventListener("click",e=>{if(e.target.closest(".lang"))try{localStorage.setItem("lang",es?"en":"es")}catch(x){}});})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chubi Coin (CHB): a token in memory of Chubi</title>
+<link rel="icon" href="../logo64.png">
+<style>
+:root{--tostado:#c69869;--carbon:#454653;--fondo:#fff;--texto:#454653;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fondo:#24252d;--texto:#f1ede8}}
+body{margin:0;background:var(--fondo);color:var(--texto);font:1.1rem/1.65 "Trebuchet MS",system-ui,sans-serif;text-align:center}
+header{background:var(--tostado);padding:3rem 1rem 0}
+header img{width:min(256px,60vw);display:block;margin:0 auto;transform:translateY(3rem)}
+main{max-width:34rem;margin:0 auto;padding:5rem 1.25rem 3rem}
+h1{font-size:2.8rem;line-height:1.1;margin:0 0 1.5rem}
+h2{font-size:1.3rem;margin:3rem 0 .5rem}
+code{display:block;overflow-wrap:anywhere;border:2px dashed var(--tostado);border-radius:12px;padding:1rem;font-size:.95rem;user-select:all}
+a{color:inherit;text-decoration-color:var(--tostado);text-decoration-thickness:2px}
+small{display:block;margin-top:3rem;font-size:.85rem}
+</style>
+<meta name="description" content="Chubi Coin (CHB), a memorial token on Base, the Chubi Órbita game and dog care tips.">
+<link rel="canonical" href="https://chubicoin.xyz/en/">
+<link rel="alternate" hreflang="es" href="https://chubicoin.xyz/"><link rel="alternate" hreflang="en" href="https://chubicoin.xyz/en/"><link rel="alternate" hreflang="x-default" href="https://chubicoin.xyz/">
+<meta property="og:title" content="Chubi Coin (CHB): a token in memory of Chubi"><meta property="og:description" content="Chubi Coin (CHB), a memorial token on Base, the Chubi Órbita game and dog care tips."><meta property="og:image" content="https://chubicoin.xyz/logo.png"><meta property="og:url" content="https://chubicoin.xyz/en/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Chubi Coin", "url": "https://chubicoin.xyz/", "logo": "https://chubicoin.xyz/logo.png", "email": "felipe@chubicoin.xyz", "founder": {"@type": "Person", "name": "Felipe Quintana"}, "sameAs": ["https://www.instagram.com/soychubicoin/"]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style id="pro">
+:root{--tostado:#c3a165;--fondo:#faf7f1;--texto:#1d2a27;--card:#fffdf9;--linea:#e8e0d0;--noche:#10231f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fondo:#0c1513;--texto:#ece7da;--card:#13201d;--linea:#26382f}}
+body{margin:0;background:var(--fondo);color:var(--texto);font:1rem/1.7 Inter,system-ui,sans-serif}
+header{background:radial-gradient(circle at 50% 0,#1f463c,var(--noche))!important;border-bottom:1px solid var(--tostado)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif}h1{font-size:2.6rem}h2{font-size:1.35rem;border-color:var(--linea)!important}
+.lang{position:absolute;top:.8rem;right:1rem;color:#f3ead7;border:1px solid var(--tostado);border-radius:99px;padding:.2rem .8rem;text-decoration:none;font-size:.85rem}
+.tab{background:var(--card);border:1px solid var(--linea);border-radius:14px;padding:.8rem 1.4rem 1.4rem;box-shadow:0 10px 30px #0000000f;text-align:center}
+#tabs{gap:.2rem;border-bottom:1px solid var(--linea);padding-bottom:.8rem}#tabs a{border:0;border-radius:99px}
+#ig{background:var(--noche)!important;border:1px solid var(--tostado);color:#f3ead7!important}
+code,.carta{border:1px solid var(--linea)!important}.oro{border-color:var(--tostado)!important;box-shadow:none!important}td{border-color:var(--linea)!important}
+</style>
+</head>
+<body>
+<a class="lang" href="../">Español</a>
+<header><img src="../logo.png" alt="Drawing of Chubi with his tongue out"></header>
+<main><h1>Chubi Coin</h1>
+<a id="ig" href="https://www.instagram.com/soychubicoin/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:.8rem;margin:1.25rem 0;padding:.8rem 1rem;border-radius:10px;background:linear-gradient(90deg,#833ab4,#c13584,#e1306c);color:#fff;text-decoration:none"><img src="../logo64.png" alt="" width="44" height="44" style="border-radius:50%"><span><strong>Follow Chubi on Instagram</strong><br>@soychubicoin</span></a>
+<div id="quien" style="margin:1.25rem 0">
+<button id="toc" type="button" style="background:none;border:0;cursor:pointer;color:inherit;font:inherit"><img id="cara" src="../logo.png" alt="" width="140" height="140" style="display:block;margin:auto;border-radius:50%"><strong style="display:inline-block;margin-top:.6rem;background:var(--tostado);color:#24252d;padding:.6rem 1.6rem;border-radius:999px">Who's there?</strong></button>
+<p id="resp" role="status" style="font-size:1.5rem;font-weight:bold;min-height:2.4rem;margin:.5rem 0"></p>
+</div>
+<style>.salta{animation:salta .5s ease 3}@keyframes salta{30%{transform:translateY(-16px) rotate(-8deg)}65%{transform:translateY(0) rotate(7deg)}}@media (prefers-reduced-motion:reduce){.salta{animation:none}}</style>
+<script>
+(()=>{const a=new Audio("../yo-el-chubi.mp3"),c=document.getElementById("cara"),r=document.getElementById("resp");
+document.getElementById("toc").onclick=()=>{a.currentTime=0;a.play().catch(()=>{});r.textContent="¡Yo, el Chubi!";c.classList.remove("salta");void c.offsetWidth;c.classList.add("salta");};})();
+</script>
+<nav id="tabs"><a href="#inicio">Home</a><a href="#juego">Game</a><a href="#nft">NFT</a><a href="#billetera">Wallet</a><a href="#consejos">Tips</a><a href="#contacto">Contact</a><a href="whitepaper.html">White paper</a></nav>
+<style>#tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-bottom:1.5rem}#tabs a{border:2px solid var(--tostado);border-radius:999px;padding:.3rem .9rem;text-decoration:none}#tabs a[aria-current]{background:var(--tostado);color:#24252d;font-weight:bold}.tab[hidden]{display:none}</style>
+<section class="tab" data-t="inicio">
+
+<p>Chubi was the best friend anyone could have. He never let me down.</p>
+<p>Chubi Coin (CHB) is a tribute to him, so his name stays on the blockchain.</p>
+
+
+
+
+<h2>Official contract on Base</h2>
+<code>0xB5C5CbEDc1e4Ab0747d7ED536118c3276863905e</code>
+<p><a href="https://basescan.org/token/0xB5C5CbEDc1e4Ab0747d7ED536118c3276863905e">View on BaseScan</a></p>
+<p>Fixed supply: 1,000,000,000 CHB, 18 decimals.</p>
+
+
+
+</section>
+<section class="tab" data-t="juego"><p><a href="../jugar.html" style="display:inline-block;background:var(--tostado);color:#24252d;padding:.8rem 2rem;border-radius:999px;font-weight:bold;text-decoration:none">Play Chubi Órbita</a></p><p><a href="../chubi-orbita.apk" download>Download for Android (APK, 53 MB)</a></p><h2>Games in development</h2>
+<p>Chubi Órbita is playable and still growing (in Spanish for now). Chubi: Farwest is in development. Part of the Chubi Coin budget will go into building them.</p>
+
+</section>
+<section class="tab" data-t="nft"><h2>Chubi family NFTs (coming soon)</h2>
+<style>.cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}.carta{margin:0;border:3px solid var(--tostado);border-radius:14px;padding:.6rem;font-size:.95rem}.carta img,.vacio{width:100%;aspect-ratio:1;object-fit:contain}.vacio{display:grid;place-content:center;opacity:.6}.oro{border-color:#e8b923;box-shadow:0 0 18px #e8b92388}</style>
+<div class="cartas"><figure class="carta"><img src="../nft/chubi-vaquero.png" alt="Cowboy Chubi" loading="lazy"><figcaption><b>Cowboy Chubi</b><br>100 units</figcaption></figure><figure class="carta oro"><img src="../logo.png" alt="Golden Chubi" loading="lazy"><figcaption><b>Golden Chubi</b><br>10 units</figcaption></figure></div>
+<p>They will be limited and unlock game content. Not on sale yet: quantities and designs may change. They are not an investment.</p>
+
+</section>
+<section class="tab" data-t="billetera"><h2>Your wallet</h2>
+<p><button id="conectar" style="font:inherit;font-weight:bold;background:var(--tostado);color:#24252d;border:0;border-radius:999px;padding:.8rem 2rem;cursor:pointer">Connect wallet</button></p>
+<p id="estado" role="status"></p>
+<p><button id="pedir" hidden style="font:inherit;padding:.6rem 1.4rem;cursor:pointer">Claim my rewards</button></p>
+<code id="solicitud" hidden></code>
+<p>Earn 1 CHB for every 20 planets of your record, once per milestone. Payments are reviewed by hand, not automatic.</p>
+
+</section>
+<section class="tab" data-t="consejos"><h2>Chubi’s tips 🐾</h2>
+<p><strong>Summer: it is hot, take care of my paws.</strong></p>
+<ul style="text-align:left">
+<li>Walk me early or at sunset, in the shade.</li>
+<li>Hold the back of your hand on the ground for 5 seconds. If it burns you, it burns me.</li>
+<li>Offer me fresh water often.</li>
+<li>Never leave me inside the car.</li>
+<li>If I pant heavily, stagger or vomit, cool me with water that is not ice cold and take me to the vet right away.</li>
+</ul>
+
+</section>
+<section class="tab" data-t="contacto"><h2>Creator</h2>
+<p><strong>Felipe Quintana</strong>, Godot game developer based in Chile. Creator of Chubi Coin and Chubi Órbita.</p>
+<h2>Follow</h2>
+<p><a href="https://www.instagram.com/soychubicoin/">Instagram @soychubicoin</a></p>
+
+<h2>Contact</h2>
+<p><a href="mailto:felipe@chubicoin.xyz">felipe@chubicoin.xyz</a></p>
+
+
+</section>
+<small>Created by Felipe Quintana. CHB is a memorial token. It is not an investment and promises no value or profit.</small>
+</main>
+<script src="../chubi.js?v=4"></script>
+<script>
+function tab(){const t=[...document.querySelectorAll('.tab')];const id=t.some(s=>s.dataset.t===location.hash.slice(1))?location.hash.slice(1):'inicio';
+t.forEach(s=>s.hidden=s.dataset.t!==id);document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));}
+addEventListener('hashchange',tab);tab();
+</script>
+</body>
+</html>

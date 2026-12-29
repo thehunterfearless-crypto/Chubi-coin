@@ -1,3 +1,4 @@
+const EN = document.documentElement.lang === "en";
 const TOKEN = "0xB5C5CbEDc1e4Ab0747d7ED536118c3276863905e";
 const el = id => document.getElementById(id);
 let cuenta;
@@ -27,22 +28,22 @@ function premios() {
 el("conectar").onclick = async () => {
   ethereum = billeteras.get("MetaMask") || billeteras.values().next().value || window.ethereum;
   if (!ethereum) {
-    el("estado").textContent = "No encontré una billetera. Instala MetaMask o abre esta página desde su navegador.";
+    el("estado").textContent = (EN?"No wallet found. Install MetaMask or open this page in its browser.":"No encontré una billetera. Instala MetaMask o abre esta página desde su navegador.");
     return;
   }
-  el("estado").textContent = "Abre tu billetera para aprobar la conexión…";
+  el("estado").textContent = (EN?"Open your wallet to approve the connection…":"Abre tu billetera para aprobar la conexión…");
   try {
     [cuenta] = await ethereum.request({ method: "eth_requestAccounts" });
     await conectarBase();
     const data = "0x70a08231" + cuenta.slice(2).padStart(64, "0");
     const hex = await ethereum.request({ method: "eth_call", params: [{ to: TOKEN, data }, "latest"] });
     const saldo = Number(BigInt(hex) / 10n ** 16n) / 100;
-    el("estado").textContent = `${cuenta.slice(0, 6)}…${cuenta.slice(-4)} · Saldo: ${saldo.toLocaleString("es-CL")} CHB · Premios ganados en este navegador: ${premios()} CHB`;
+    el("estado").textContent = `${cuenta.slice(0, 6)}…${cuenta.slice(-4)} · ${EN?"Balance":"Saldo"}: ${saldo.toLocaleString(EN?"en-US":"es-CL")} CHB · ${EN?"Rewards earned in this browser":"Premios ganados en este navegador"}: ${premios()} CHB`;
     el("pedir").hidden = premios() === 0;
   } catch (e) {
     el("estado").textContent = e.code === -32002
-      ? "Ya hay una solicitud pendiente. Abre el ícono de tu billetera y apruébala."
-      : `No se pudo conectar (${e.code ?? "sin código"}): ${e.message}`;
+      ? (EN?"A request is already pending. Open your wallet and approve it.":"Ya hay una solicitud pendiente. Abre el ícono de tu billetera y apruébala.")
+      : (EN?`Could not connect (${e.code ?? "no code"}): ${e.message}`:`No se pudo conectar (${e.code ?? "sin código"}): ${e.message}`);
   }
 };
 
@@ -57,6 +58,6 @@ el("pedir").onclick = async () => {
     el("solicitud").hidden = false;
     location.href = "mailto:felipe@chubicoin.xyz?subject=Premio%20CHB&body=" + encodeURIComponent(texto);
   } catch (e) {
-    el("estado").textContent = "Solicitud cancelada.";
+    el("estado").textContent = (EN?"Request cancelled.":"Solicitud cancelada.");
   }
 };
